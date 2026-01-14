@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<head>
+    <meta charset="UTF-8">
+    <title>RYOU｜WORKS</title>
+    <link rel="stylesheet" href="css.css">
+    <link rel="icon" href="rabbit.png" type="png">
+</head>
+<body>
+
+    <header>
+        <h1>P o r t f o l i o</h1>
+        <button class="hamburger" onclick="toggleMenu()">☰</button>
+        <nav>
+            <ul id="nav-menu">
+                <li><a href="index.html">ＨＯＭＥ</a></li>
+                <li><a href="about.html">ＡＢＯＵＴ</a></li>
+                <li><a href="works.html">ＷＯＲＫＳ</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <div class="works-container">
+            <article class="work-item">
+                <img src="white.png" alt="作品1">
+                <h3>兔子！</h3>
+                <p>很多很多很多兔子</p>
+            </article>
+            
+            <article class="work-item">
+                <img src="love.jpg" alt="作品2">
+                <h3>情人節！</h3>
+                <p>或許有一種甜甜的味道</p>
+            </article>
+
+            <article class="work-item">
+                <img src="birthday.png" alt="作品3">
+                <h3>生、生日！</h3>
+                <p>輕飄飄的感覺</p>
+            </article>
+
+            <article class="work-item">
+                <img src="wolf.png" alt="作品4">
+                <h3>萬聖節！</h3>
+                <p>為了萬聖節繪製的期間限定小狼</p>
+            </article>
+        </div>
+    </main>
+
+    <hr style="border: 0; border-top: 1px solid #ccc; margin: 30px 0;">
+
+    <footer>
+        <p>Ⓒ RYOU | PORTFOLIO ᴗ.ᴗ</p>
+    </footer>
+
+    <script>
+        function toggleMenu() {
+            var menu = document.getElementById("nav-menu");
+            menu.classList.toggle("show");
+        }
+    </script>
+</body>
+</html>

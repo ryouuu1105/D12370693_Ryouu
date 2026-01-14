@@ -1,0 +1,211 @@
+/* 設定字體為 Zen Maru Gothic */
+@import url('https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;500;700&display=block');
+
+/* --- 1. 全域設定 (置中) --- */
+* {
+    box-sizing: border-box;
+}
+
+body {
+
+    background-color: #ffffff;
+    
+    color: #757583;
+    
+    font-family: 'Zen Maru Gothic', 'Microsoft JhengHei', sans-serif;
+    margin: 0;
+    padding: 0;
+    
+    /* 所有文字預設置中 */
+    text-align: center !important; 
+    line-height: 1.6;
+}
+
+/* --- 2. 頁首與導覽列 --- */
+header {
+    background-color: #97a7c0;
+    padding: 15px 20px;
+    border-bottom: 2px solid #ffffff;
+    position: relative;
+    text-align: center; /* 標題置中 */
+}
+
+header h1 {
+    color: #ffffff;
+}
+
+/* 漢堡按鈕 */
+.hamburger {
+    display: none; 
+    font-size: 1.5rem;
+    background: none;
+    border: none;
+    cursor: pointer;
+    position: absolute;
+    right: 20px;
+    top: 20px;
+}
+
+/* 導覽列 */
+nav {
+    margin-top: 10px;
+    width: 100%;
+}
+
+nav ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    justify-content: center; /* Flex 內容置中 */
+    gap: 20px;
+}
+
+nav a {
+    text-decoration: none;
+    color: #ffffff;
+    font-weight: bold;
+    font-size: 1.1rem;
+    padding: 8px 12px;
+    transition: 0.3s;
+    display: inline-block; /* 確保按鈕型態 */
+}
+
+nav a:hover {
+    /* 滑鼠移過去時的按鈕背景：半透明白色 */
+    background-color: rgba(255, 255, 255, 0.6); 
+    border-radius: 5px;
+    color:  #97a7c0;         /* 滑鼠移過去時的文字變色：灰藍色 */
+}
+
+/* --- 3. 內容區塊 (Main) --- */
+main {
+    padding: 20px;
+    max-width: 1000px;
+    
+    /* 區塊本身置中 */
+    margin: 20px auto; 
+    
+    /* 內容強制置中 */
+    text-align: center; 
+    
+    /* 主要內容區塊的背景：半透明白色 (為了讓文字在複雜背景上看得清) */
+    background-color: rgba(255, 255, 255, 0.3);
+    border-radius: 10px;
+}
+
+/* 圖片通用設定 */
+img {
+    max-width: 40%;
+    height: auto;
+    border:none;
+    border-radius: 8px;
+    box-shadow:none;
+    
+    /* 圖片置中 */
+    display: inline-block;
+    margin: 10px auto; 
+}
+
+/* --- 4. 關於我 (About) */
+table.info-table {
+    margin: 20px auto; /* 區塊置中 */
+    width: 80%;
+    background-color: #fff;
+    
+    /* 【圓角區】 */
+    border-radius: 30px;       
+    border-collapse: separate; 
+    border-spacing: 0;         
+    overflow: hidden;      
+    
+    /* 外框與陰影 */
+    border: 2px solid #97a7c0; /* 最外圍的框線顏色 */
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1); /* 加一點點陰影 */
+}
+
+table.info-table th, table.info-table td {
+    padding: 15px;             
+    text-align: center; 
+    
+    /* 內部線條設定 */
+    border-bottom: 1px solid #e0e0e0; 
+    border-right: 1px solid #e0e0e0;
+}
+
+table.info-table th {
+    background-color: #bfd4ea; 
+    color: #333;               
+    font-weight: bold;
+    border-bottom: 1px solid #97a7c0; 
+}
+
+table.info-table th:last-child, 
+table.info-table td:last-child {
+    border-right: none;
+}
+table.info-table tr:last-child td {
+    border-bottom: none;
+}
+
+/* --- 引用句 (Blockquote)  --- */
+blockquote {
+    border-left: 5px solid #97a7c0;  
+    background-color: #f9f9f9;       
+    padding: 15px;
+    margin: 20px auto;               
+    width: 80%;                     
+    font-style: italic;        
+    text-align: center;             
+    color: #555555;                 
+}
+
+/* --- 5. 作品集 (Works)  --- */
+.works-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center; 
+    gap: 20px;
+}
+
+.work-item {
+    background: #fff; 
+    padding: 15px;
+    width: 45%; 
+    border-radius: 8px;
+    
+    /* 強制卡片內的文字與圖片置中 */
+    display: flex;
+    flex-direction: column;
+    align-items: center; 
+    text-align: center;
+}
+
+.work-item img {
+    width: 100%;
+    max-width: 600px; /* 限制作品圖最大寬度 */
+}
+
+/* --- 6. RWD 設定 --- */
+@media screen and (max-width: 800px) {
+    .work-item { width: 45%; }
+}
+
+@media screen and (max-width: 400px) {
+    .hamburger { display: block; }
+
+    nav ul {
+        flex-direction: column;
+        display: none;
+        background-color: #97a7c0; /* 手機版選單打開後的背景色：灰藍色 */
+        padding-bottom: 10px;
+    }
+
+    nav ul.show {
+        display: flex;
+        align-items: center; /* 手機選單內容置中 */
+    }
+
+    .work-item { width: 100%; }
+    table.info-table { width: 100%; }
+}
